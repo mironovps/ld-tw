@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru" class="js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#8746FF">
+<title>Twinby × Пикник Афиши — гид по игре</title>
+<style>
+  /* @font-face{font-family:"Suisse Intl";src:url("SuisseIntl-Regular.woff2") format("woff2");font-weight:400}
+     @font-face{font-family:"Coolvetica";src:url("Coolvetica-Rg.woff2") format("woff2");font-weight:400} */
+
+  :root{
+    --violet:#8746FF; --violet-press:#6f2fe0;
+    --kiwi:#82DD00; --kiwi-ink:#5aa000;
+    --ink:#2A2730; --ink-2:#3E3A45; --soft:#75707D; --mute:#9993A4;
+    --n05:#F9F8FD; --n10:#F2EFF8; --n15:#E6E1EF;
+    --maxw:540px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:var(--n05);color:var(--ink);
+    font-family:"Suisse Intl","Suisse Int'l",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;font-weight:400;padding-bottom:72px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Coolvetica","Suisse Intl",-apple-system,sans-serif;letter-spacing:-.01em;line-height:1.08}
+  h2{font-size:31px;font-weight:700;margin:0}
+  section{padding:60px 0}
+
+  /* uniform section heading: butterfly bubble above the title */
+  .sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:6px}
+  .sec-head.center{align-items:center;text-align:center}
+  .sec-head .bf{display:inline-flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:15px;background:var(--n10);color:var(--violet);flex:0 0 auto}
+  .sec-head .bf svg{width:27px;height:27px}
+
+  /* reveal */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* progress bar */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--violet),var(--kiwi));transition:width .1s linear}
+
+  /* chip / fishka */
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+    padding:5px 11px 5px 8px;border-radius:980px;letter-spacing:.01em;line-height:1}
+  .chip svg{width:13px;height:13px}
+  .chip.fishka{background:rgba(135,70,255,.10);color:var(--violet)}
+  .chip.free{background:rgba(130,221,0,.16);color:var(--kiwi-ink)}
+
+  /* ===================== HERO ===================== */
+  .hero{background:var(--violet);color:#fff;padding:26px 22px 56px;text-align:center;position:relative;overflow:hidden}
+  .cobrand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:500;opacity:.92;margin-bottom:30px}
+  .cobrand .x{opacity:.55}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.02em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:980px;margin-bottom:22px}
+  .badge svg{width:14px;height:14px}
+  .hero h1{font-size:46px;font-weight:700;letter-spacing:-.03em;margin-bottom:18px}
+  .hero .sub{font-size:18px;line-height:1.45;color:#efe9ff;max-width:420px;margin:0 auto 32px}
+  .btns{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:980px;
+    font-size:17px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-kiwi{background:var(--kiwi);color:#163300}
+  .btn-clear{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+  .hero .about{margin:34px auto 0;max-width:400px;font-size:14px;line-height:1.5;color:#d6c8fb}
+  .scrollhint{margin-top:30px;font-size:13px;color:#d6c8fb;letter-spacing:.02em}
+  .scrollhint .chev{display:block;margin:8px auto 0;width:22px;height:22px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  .fly{position:absolute;opacity:.16;pointer-events:none;color:#fff}
+  .fly.a{top:70px;left:-14px;width:78px;transform:rotate(-16deg)}
+  .fly.b{bottom:6px;right:-16px;width:96px;transform:rotate(12deg)}
+
+  .lead{margin-top:14px;font-size:17px;color:var(--soft);max-width:430px;line-height:1.5}
+
+  /* ===================== QUEST MAP ===================== */
+  .quest{position:relative;margin-top:38px;padding-left:60px}
+  .qline{position:absolute;left:22px;top:18px;bottom:18px;width:3px;background:var(--n15);border-radius:3px;overflow:hidden}
+  .qline-fill{position:absolute;left:0;top:0;width:100%;height:0;border-radius:3px;
+    background:linear-gradient(180deg,var(--violet),var(--kiwi));transition:height .25s ease-out}
+  .qnode{position:relative;padding:0 0 36px}
+  .qnode:last-child{padding-bottom:0}
+  .qdot{position:absolute;left:-60px;top:-2px;width:46px;height:46px;border-radius:50%;
+    background:var(--n05);border:2px solid var(--n15);display:flex;align-items:center;justify-content:center;
+    font-family:"Coolvetica","Suisse Intl",sans-serif;font-weight:700;font-size:16px;color:var(--mute);
+    transition:all .35s cubic-bezier(.2,.7,.3,1);z-index:2}
+  .qnode.on .qdot{background:var(--violet);border-color:var(--violet);color:#fff;transform:scale(1.06)}
+  .qnode.on:last-child .qdot{background:var(--kiwi);border-color:var(--kiwi);color:#163300}
+  .qnode h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:5px}
+  .qnode p{font-size:15.5px;color:var(--soft);line-height:1.45}
+  .qnode .tag{margin-top:9px}
+
+  details.inline{margin-top:14px;background:var(--n10);border-radius:18px;overflow:hidden}
+  details.inline summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:14.5px;font-weight:600;
+    color:var(--violet);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  details.inline summary::-webkit-details-marker{display:none}
+  details.inline summary .pl{flex:0 0 18px;width:18px;height:18px;position:relative}
+  details.inline summary .pl::before,details.inline summary .pl::after{content:"";position:absolute;background:var(--violet);border-radius:2px}
+  details.inline summary .pl::before{top:8px;left:2px;right:2px;height:2px}
+  details.inline summary .pl::after{left:8px;top:2px;bottom:2px;width:2px;transition:opacity .2s}
+  details.inline[open] summary .pl::after{opacity:0}
+  details.inline .in-body{padding:0 18px 18px}
+  details.inline ol{margin:4px 0 0 18px}
+  details.inline ol li{font-size:14px;color:var(--ink-2);margin-bottom:9px;line-height:1.45}
+  details.inline .lnk{display:inline-block;margin-top:6px;font-weight:600;color:var(--violet);text-decoration:none;font-size:14px}
+
+  /* ===================== ACTIVITIES ===================== */
+  .acts{margin-top:34px;display:flex;flex-direction:column}
+  .act{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:1px solid var(--n15);
+    transition:transform .12s}
+  .act:last-child{border-bottom:1px solid var(--n15)}
+  .act:active{transform:scale(.99)}
+  .act .ico{flex:0 0 40px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+  .act .ico svg{width:28px;height:28px}
+  .act .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .act h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .act p{font-size:15px;color:var(--soft);margin-top:5px;line-height:1.45}
+  .act .ico svg.spin{transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+
+  /* ===================== SCHEDULE ===================== */
+  .sched-rules{margin:24px 0 4px}
+  .sched-rules div{font-size:16px;color:var(--ink-2);margin-bottom:10px;line-height:1.45;padding-left:20px;position:relative}
+  .sched-rules div::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--kiwi)}
+  .booking{font-size:15px;color:var(--soft);margin:22px 0 4px}
+  .timeline{margin-top:26px;position:relative}
+  .slot{position:relative;display:flex;gap:18px;padding:15px 0;align-items:flex-start}
+  .slot:not(:last-child)::after{content:"";position:absolute;left:6px;top:26px;bottom:-15px;width:1.5px;background:var(--n15)}
+  .slot .dot{flex:0 0 13px;width:13px;height:13px;border-radius:50%;background:var(--n05);border:2px solid var(--n15);margin-top:5px;z-index:1;transition:all .2s}
+  .slot .time{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;flex:0 0 80px;color:var(--ink)}
+  .slot .label{font-size:15.5px}
+  .slot .label small{display:block;color:var(--soft);font-size:13.5px;margin-top:3px}
+  .slot.active .dot{background:var(--kiwi);border-color:var(--kiwi);box-shadow:0 0 0 5px rgba(130,221,0,.18);animation:pulse 1.8s ease-in-out infinite}
+  .slot.active .time,.slot.active .label{color:var(--kiwi-ink);font-weight:600}
+  .slot.next .dot{background:var(--n05);border-color:var(--violet);box-shadow:0 0 0 5px rgba(135,70,255,.14)}
+  .slot.next .time,.slot.next .label{color:var(--violet);font-weight:600}
+  .slot.active .label small,.slot.next .label small{color:var(--soft);font-weight:400}
+  .slot .badge{display:none;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.04em;
+    padding:2px 8px;border-radius:980px;vertical-align:middle}
+  .slot.active .badge.now{display:inline-block;background:rgba(130,221,0,.18);color:var(--kiwi-ink)}
+  .slot.next .badge.soon{display:inline-block;background:rgba(135,70,255,.12);color:var(--violet)}
+  .slot.past{opacity:.4}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(130,221,0,.18)}50%{box-shadow:0 0 0 9px rgba(130,221,0,.06)}}
+  @media (prefers-reduced-motion:reduce){.slot.active .dot{animation:none}}
+  .tz-note{margin-top:18px;font-size:12.5px;color:var(--mute)}
+
+  /* ===================== PRIZES ===================== */
+  #prizes{background:var(--n10);position:relative;overflow:hidden}
+  .superprizes{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+  .sp{display:flex;gap:16px;align-items:center;background:var(--n05);border-radius:20px;padding:22px}
+  .sp .ico{flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .sp .ico svg{width:30px;height:30px}
+  .sp h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .sp p{font-size:14.5px;color:var(--soft);margin-top:3px}
+  .drawtime{margin-top:24px;font-size:15px;color:var(--soft)}
+  .drawtime b{color:var(--ink)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:0;pointer-events:none;z-index:3}
+
+  /* ===================== FAQ ===================== */
+  .faq{margin-top:26px}
+  details.q{border-top:1px solid var(--n15)}
+  details.q:last-child{border-bottom:1px solid var(--n15)}
+  details.q summary{list-style:none;cursor:pointer;padding:19px 0;font-size:16.5px;font-weight:500;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;letter-spacing:-.01em}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary .pl{flex:0 0 20px;width:20px;height:20px;position:relative;transition:transform .25s}
+  details.q summary .pl::before,details.q summary .pl::after{content:"";position:absolute;background:var(--violet);border-radius:2px}
+  details.q summary .pl::before{top:9px;left:2px;right:2px;height:2px}
+  details.q summary .pl::after{left:9px;top:2px;bottom:2px;width:2px;transition:opacity .2s}
+  details.q[open] summary .pl::after{opacity:0}
+  details.q[open] summary .pl{transform:rotate(180deg)}
+  details.q p{padding:0 0 19px;font-size:15px;color:var(--soft);line-height:1.55}
+
+  /* ===================== FINAL ===================== */
+  #final{text-align:center}
+  #final h2{font-size:34px}
+  #final .lead{margin:14px auto 28px}
+  .store-btns{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto}
+  .store{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;
+    text-decoration:none;font-weight:500;font-size:16px;padding:15px 22px;border-radius:980px}
+  .store svg{width:22px;height:22px}
+  .socials{margin-top:32px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+  .socials a{font-size:15px;font-weight:500;color:var(--violet);text-decoration:none}
+
+  /* ===================== STICKY ===================== */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:9px 16px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(249,248,253,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-top:1px solid var(--n15)}
+  .sticky .inner{max-width:380px;margin:0 auto}
+  .sticky a{display:flex;align-items:center;justify-content:center;background:var(--violet);color:#fff;text-decoration:none;font-weight:600;font-size:15.5px;padding:12px;border-radius:980px}
+  .sticky a:active{background:var(--violet-press)}
+
+  @media (prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .scrollhint .chev{animation:none}
+  }
+  .no-js .reveal{opacity:1;transform:none}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <svg class="fly a" viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly"/></svg>
+  <svg class="fly b" viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly"/></svg>
+  <div class="wrap">
+    <div class="cobrand"><span>Twinby</span><span class="x">&times;</span><span>Пикник Афиши</span></div>
+    <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 3h14v4l-5 5 5 5v4H5v-4l5-5-5-5z"/></svg>Игра в зоне Twinby</div>
+    <h1>Готовы нечаянно влюбиться?</h1>
+    <p class="sub">Быстрые свидания, колесо фортуны, хватайка и фотозона. Проходите активности, собирайте призы, знакомьтесь.</p>
+    <div class="btns">
+      <a href="#how" class="btn btn-kiwi">Как играть</a>
+      <a href="#install" class="btn btn-clear js-install">Скачать Twinby</a>
+    </div>
+    <p class="about">Twinby — сервис для знакомств. У нас находят родственные души, партнёров для чего-то серьёзного (или не очень) и просто тех, с кем будет приятно провести время.</p>
+    <div class="scrollhint">Листайте, это инструкция к игре
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#d6c8fb" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== QUEST MAP ===================== -->
+<section id="how" class="wrap">
+  <div class="sec-head reveal"><span class="bf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly" xlink:href="#bfly"/></svg></span><h2>Маршрут игры</h2></div>
+  <p class="lead reveal">Пять шагов от установки до приза. Пройдите их по порядку.</p>
+
+  <div class="quest reveal">
+    <div class="qline"><div class="qline-fill" id="qfill"></div></div>
+
+    <div class="qnode">
+      <div class="qdot">01</div>
+      <h3>Установите Twinby</h3>
+      <p>Сканируйте QR или жмите кнопку внизу, займёт минуту.</p>
+    </div>
+
+    <div class="qnode">
+      <div class="qdot">02</div>
+      <h3>Активируйте промокод</h3>
+      <p>Промокод на карточке от промоутера. Это 7 дней премиума со скидкой 100%.</p>
+      <details class="inline">
+        <summary>Как активировать <span class="pl"></span></summary>
+        <div class="in-body">
+          <ol>
+            <li>Откройте сайт <b>twinby.ru</b> в браузере телефона.</li>
+            <li>Войдите тем же способом, которым регистрировались в приложении.</li>
+            <li>Нажмите <b>«Premium»</b> и выберите недельный тариф.</li>
+            <li>Нажмите <b>«Промокод»</b> в правом верхнем углу и введите код.</li>
+            <li>Подтвердите. С промокодом на 100% сумма к оплате будет <b>1&nbsp;₽</b>.</li>
+          </ol>
+          <a class="lnk" href="https://disk.360.yandex.ru/d/Cdo_tX6b_XHsYg" target="_blank" rel="noopener">Инструкция и как выглядит премиум</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="qnode">
+      <div class="qdot">03</div>
+      <h3>Заберите фишки на ресепшене</h3>
+      <p>Покажите «бабочку» в профиле, мы проверим премиум и выдадим фишки. Фишки это ваши билеты на активности.</p>
+    </div>
+
+    <div class="qnode">
+      <div class="qdot">04</div>
+      <h3>Тратьте фишки на активности</h3>
+      <p>Свидания, колесо, хватайка, фотобудка. Что выбрать, смотрите ниже.</p>
+      <div class="tag"><span class="chip fishka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>фишка = вход</span></div>
+    </div>
+
+    <div class="qnode">
+      <div class="qdot">05</div>
+      <h3>Ловите призы</h3>
+      <p>Мерч, премиумы, скидки, а в 22:00 розыгрыш супер-приза среди всех с промокодом.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACTIVITIES ===================== -->
+<section class="wrap">
+  <div class="sec-head reveal"><span class="bf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly" xlink:href="#bfly"/></svg></span><h2>На что потратить фишки</h2></div>
+  <div class="acts">
+    <div class="act reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8746FF" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><circle cx="16" cy="9" r="2.6"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14 19c0-2.3 1.6-4 4-4 1.3 0 2.5.6 3.2 1.6"/></svg></div><div><div class="top"><h3>Быстрые свидания</h3><span class="chip fishka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>фишка</span></div><p>3 минуты, чтобы понравиться. Ведущий, столики и сигнал на смену пар.</p></div></div>
+    <div class="act reveal"><div class="ico"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="#82DD00" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></div><div><div class="top"><h3>Колесо фортуны</h3><span class="chip fishka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>фишка</span></div><p>Крутите и забирайте: премиумы, мерч, скидки и подарки партнёров.</p></div></div>
+    <div class="act reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8746FF" stroke-width="1.6"><path d="M12 3v6M9 6h6M7 9h10l1.5 10.5H5.5z"/><path d="M9 6c0-1.7 1.3-3 3-3s3 1.3 3 3"/></svg></div><div><div class="top"><h3>Хватайка</h3><span class="chip fishka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>фишка</span></div><p>Ловите приз в нашем автомате, мерч и приятные мелочи внутри.</p></div></div>
+    <div class="act reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#82DD00" stroke-width="1.6"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2h5L16 6"/></svg></div><div><div class="top"><h3>Фотозона и фотобудка</h3><span class="chip fishka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>фишка</span></div><p>Первое совместное фото или просто кадр для сторис.</p></div></div>
+    <div class="act reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8746FF" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M7 8h6M7 12h10M7 16h4"/></svg></div><div><div class="top"><h3>Доска знакомств</h3><span class="chip free">без фишки</span></div><p>Покажите QR профиля, напечатаем его на доску. Цвет наклейки — что вы ищете.</p></div></div>
+    <div class="act reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#82DD00" stroke-width="1.6"><path d="M4 12v6h16v-6M5 12a3 3 0 016 0M13 12a3 3 0 016 0M4 12c0-2 1-3 3-3h10c2 0 3 1 3 3"/></svg></div><div><div class="top"><h3>Зона отдыха</h3><span class="chip free">без фишки</span></div><p>Заняты столики? Отдохните на пуфах и сыграйте в нашу карточную игру.</p></div></div>
+  </div>
+</section>
+
+<!-- ===================== SCHEDULE ===================== -->
+<section class="wrap">
+  <div class="sec-head reveal"><span class="bf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly" xlink:href="#bfly"/></svg></span><h2>Расписание свиданий</h2></div>
+  <div class="sched-rules reveal">
+    <div>Участники общаются парами по 3 минуты.</div>
+    <div>Ведущий помогает не пропустить смену пары.</div>
+    <div>Чтобы голова не закружилась от общения, будут перерывы.</div>
+    <div>Романтика это супер, но ещё у нас можно встретить единомышленника по интересам, занетворкать и обрести бестика.</div>
+  </div>
+  <p class="booking reveal">Без записи. Приходите к началу блока и занимайте место, лучше чуть заранее.</p>
+  <div class="timeline reveal" id="timeline"></div>
+  <p class="tz-note">Подсветка зависит от времени, когда вы открыли страницу: зелёным горит то, что идёт сейчас, фиолетовым ближайшее. Тайминги тестовые, замените на финальные.</p>
+</section>
+
+<!-- ===================== PRIZES ===================== -->
+<section id="prizes">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="bf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly" xlink:href="#bfly"/></svg></span><h2>Не только знакомства, ещё и призы</h2></div>
+    <p class="lead reveal">На колесе и в хватайке разыгрываем премиумы, мерч, скидки и подарки от партнёров. А среди всех, кто активировал промокод, супер-приз в 22:00.</p>
+    <div class="superprizes">
+      <div class="sp reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8746FF" stroke-width="1.6"><path d="M5 9h14l-1 11H6zM5 9l1.5-4h11L19 9"/><path d="M9 13h6"/></svg></div><div><h3>Свидание на двоих</h3><p>В топовом ресторане</p></div></div>
+      <div class="sp reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#82DD00" stroke-width="1.6"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.8l.9-5L4.8 9.3l5-.7z"/><path d="M3 21h18"/></svg></div><div><h3>Бесконечный премиум Twinby</h3><p>Навсегда</p></div></div>
+    </div>
+    <p class="drawtime reveal">Розыгрыш супер-приза: <b>22:00</b></p>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="wrap">
+  <div class="sec-head reveal"><span class="bf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly" xlink:href="#bfly"/></svg></span><h2>Частые вопросы</h2></div>
+  <div class="faq reveal">
+    <details class="q"><summary>Нужно ли платить за участие?<span class="pl"></span></summary><p>Нет. Вход в зону свободный, активности бесплатные. Нужно только установить Twinby и активировать промокод.</p></details>
+    <details class="q"><summary>Где взять промокод?<span class="pl"></span></summary><p>На карточке, которую выдаёт промоутер в зоне. Там ваш уникальный промокод на скидку 100% на Twinby Премиум и QR-код на установку.</p></details>
+    <details class="q"><summary>Что даёт промокод?<span class="pl"></span></summary><p>Скидку 100% на недельную подписку Twinby Премиум.</p></details>
+    <details class="q"><summary>Как получить фишки для активностей?<span class="pl"></span></summary><p>Возьмите QR на установку Twinby и промокод со скидкой 100%, активируйте промокод и покажите на ресепшене экран с активным премиумом. Рядом с вашим именем появится зелёная бабочка, и вы получите фишки.</p></details>
+    <details class="q"><summary>Что такое фишки?<span class="pl"></span></summary><p>Это ваши «билеты» на активности. После проверки премиума на ресепшене выдаём фишки на фотобудку, колесо, хватайку и быстрые свидания.</p></details>
+    <details class="q"><summary>Нужна ли запись на быстрые свидания?<span class="pl"></span></summary><p>Нет, всё на месте по расписанию и в порядке очереди. Приходите к началу блока.</p></details>
+    <details class="q"><summary>Кто может участвовать в быстрых свиданиях?<span class="pl"></span></summary><p>Те, кто выполнил условия входа: установил Twinby, применил промокод, показал это на ресепшене и получил фишку. Приоритетная посадка за приглашение друга и сторис с отметкой.</p></details>
+    <details class="q"><summary>Как попасть на доску знакомств?<span class="pl"></span></summary><p>Покажите промоутеру QR своего профиля Twinby, распечатаем его на наклейке и разместим на доске.</p></details>
+    <details class="q"><summary>Что значат цвета наклеек?<span class="pl"></span></summary><p>Цвет это то, что вы ищете. Зелёный: романтические отношения. Розовый: друзья. Жёлтый: компания на фестиваль. Легенда у доски.</p></details>
+    <details class="q"><summary>Можно без премиума?<span class="pl"></span></summary><p>Активности завязаны на премиум, но он бесплатный по промокоду, так что барьера по сути нет.</p></details>
+  </div>
+</section>
+
+<!-- ===================== FINAL ===================== -->
+<section id="final" class="wrap">
+  <div class="sec-head center reveal"><span class="bf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bfly" xlink:href="#bfly"/></svg></span><h2 id="install">Лови свою бабочку</h2></div>
+  <p class="lead reveal">Скачайте Twinby и заходите в зону. Активности, призы и знакомства ждут.</p>
+  <div class="store-btns reveal">
+    <a class="store js-appstore" href="https://apps.apple.com/app/twinby" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.3 1 8.4.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.1-.8-2.2-3.2zM14.3 6.3c.6-.7 1-1.6.9-2.6-.8 0-1.8.5-2.4 1.2-.5.6-1 1.5-.9 2.5.9.1 1.8-.4 2.4-1.1z"/></svg>App Store</a>
+    <a class="store js-googleplay" href="https://play.google.com/store/apps/details?id=ru.twinby" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path fill="#82DD00" d="M3.6 2.3 13 11.7l-2.6 2.6z"/><path fill="#8746FF" d="M3.6 2.3c-.3.2-.5.6-.5 1.1v17.2c0 .5.2.9.5 1.1l7.8-7.8z"/><path fill="#bda6ff" d="m13 11.7 3.1-3.1 4 2.3c.8.5.8 1.7 0 2.2l-4 2.3z"/></svg>Google Play</a>
+  </div>
+  <div class="socials reveal">
+    <a href="https://www.instagram.com/twinby.love" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://vk.com/twinby" target="_blank" rel="noopener">ВКонтакте</a>
+    <a href="https://t.me/twinby_events_bot" target="_blank" rel="noopener">Быстрые свидания</a>
+  </div>
+</section>
+
+<div class="sticky"><div class="inner"><a href="#install" class="js-install-sticky">Установить Twinby</a></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bfly" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M50 50c-6-16-20-26-32-22-9 3-11 16-4 25 6 8 22 11 36-3zM50 50c6-16 20-26 32-22 9 3 11 16 4 25-6 8-22 11-36-3zM50 50c-5 14-16 24-26 22-7-2-8-13-2-21 5-7 18-10 28-1zM50 50c5 14 16 24 26 22 7-2 8-13 2-21-5-7-18-10-28-1z"/>
+    <rect x="48.5" y="30" width="3" height="42" rx="1.5" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<script>
+/* ---- platform-aware store links ---- */
+(function(){try{
+  var ua=navigator.userAgent||navigator.vendor||"";
+  var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAndroid=/android/i.test(ua);
+  var APPSTORE="https://apps.apple.com/app/twinby";                        /* TODO: реальная ссылка */
+  var GOOGLEPLAY="https://play.google.com/store/apps/details?id=ru.twinby"; /* TODO: реальная ссылка */
+  var url=isAndroid?GOOGLEPLAY:APPSTORE;
+  document.querySelectorAll('.js-install-sticky,.js-install').forEach(function(el){
+    el.setAttribute('href',url);el.setAttribute('target','_blank');el.setAttribute('rel','noopener');});
+}catch(e){}})();
+
+/* ---- scroll progress bar ---- */
+(function(){try{
+  var bar=document.getElementById('progress');
+  function upd(){
+    var h=document.documentElement;
+    var sc=window.pageYOffset||h.scrollTop||document.body.scrollTop||0;
+    var max=(h.scrollHeight||document.body.scrollHeight)-window.innerHeight;
+    bar.style.width=(max>0?Math.min(100,sc/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  document.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);upd();
+}catch(e){}})();
+
+/* ---- reveal on scroll (with failsafes so content never stays hidden) ---- */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  function showAll(){els.forEach(function(el){el.classList.add('in');});}
+  try{
+    if(!('IntersectionObserver' in window)){showAll();return;}
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.16});
+    els.forEach(function(el,i){el.style.transitionDelay=(Math.min(i%4,3)*55)+'ms';io.observe(el);});
+    /* last-resort net only if something is still hidden much later (does not kill normal animation) */
+    setTimeout(function(){
+      els.forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.top<window.innerHeight && r.bottom>0) el.classList.add('in');
+      });
+    },2600);
+  }catch(e){showAll();}
+})();
+
+/* ---- quest path: activate nodes + fill line (IntersectionObserver, mobile-safe) ---- */
+(function(){try{
+  var nodes=[].slice.call(document.querySelectorAll('.qnode'));
+  var fill=document.getElementById('qfill');
+  var line=document.querySelector('.qline');
+  if(!nodes.length||!fill||!line) return;
+  var maxH=0;
+  function grow(node,last){
+    var lr=line.getBoundingClientRect();
+    var dr=node.querySelector('.qdot').getBoundingClientRect();
+    var h=last?lr.height:Math.max(0,Math.min(lr.height,(dr.top+dr.height/2)-lr.top));
+    if(h>maxH){maxH=h;fill.style.height=h+'px';}
+  }
+  if(!('IntersectionObserver' in window)){
+    nodes.forEach(function(n){n.classList.add('on');});
+    fill.style.height=line.getBoundingClientRect().height+'px';return;
+  }
+  /* trigger when a node reaches ~60% down the screen */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        grow(e.target, e.target===nodes[nodes.length-1]);
+        io.unobserve(e.target);
+      }
+    });
+  },{rootMargin:'0px 0px -40% 0px',threshold:0});
+  nodes.forEach(function(n){io.observe(n);});
+}catch(e){}})();
+
+/* ---- spin the wheel icon on tap ---- */
+(function(){try{
+  document.querySelectorAll('.act .ico svg.spin').forEach(function(s){
+    var r=0;s.parentNode.parentNode.parentNode.addEventListener('click',function(){r+=720;s.style.transform='rotate('+r+'deg)';});
+  });
+}catch(e){}})();
+
+/* ---- schedule render + live highlight ---- */
+(function(){try{
+  var slots=[ /* TODO: финальный тайминг */
+    {t:"12:00",end:"13:00",title:"Открытие зоны",sub:"Регистрация, промокоды, фишки"},
+    {t:"13:00",end:"13:45",title:"Свидания: Ищу романтику",sub:"Блок с ведущим"},
+    {t:"13:45",end:"14:15",title:"Перерыв",sub:"Колесо фортуны и хватайка"},
+    {t:"14:15",end:"15:00",title:"Свидания: Ищу друзей",sub:"Блок с ведущим"},
+    {t:"15:00",end:"15:30",title:"Перерыв",sub:"Фотозона и доска знакомств"},
+    {t:"15:30",end:"16:15",title:"Свидания: Нетворкинг",sub:"Единомышленники по интересам"},
+    {t:"16:15",end:"17:00",title:"Перерыв",sub:"Зона отдыха и карточная игра"},
+    {t:"17:00",end:"18:00",title:"Свидания: Финальный блок",sub:"Последний шанс на сегодня"},
+    {t:"22:00",end:"22:30",title:"Розыгрыш супер-приза",sub:"Среди всех с активным промокодом"}
+  ];
+  function mins(h){var p=h.split(":");return (+p[0])*60+(+p[1]);}
+  var box=document.getElementById('timeline');if(!box)return;
+  var now=new Date(),nm=now.getHours()*60+now.getMinutes();
+
+  /* find current slot; if none, find nearest upcoming */
+  var activeIdx=-1, nextIdx=-1;
+  slots.forEach(function(s,i){if(nm>=mins(s.t)&&nm<mins(s.end))activeIdx=i;});
+  if(activeIdx<0){for(var i=0;i<slots.length;i++){if(nm<mins(slots[i].t)){nextIdx=i;break;}}}
+
+  var html="";
+  slots.forEach(function(s,i){
+    var en=mins(s.end),c="slot",badge="";
+    if(i===activeIdx){c+=" active";badge='<span class="badge now">сейчас</span>';}
+    else if(i===nextIdx){c+=" next";badge='<span class="badge soon">скоро</span>';}
+    else if(nm>=en){c+=" past";}
+    html+='<div class="'+c+'"><span class="dot"></span><span class="time">'+s.t+'</span><span class="label">'+s.title+badge+(s.sub?'<small>'+s.sub+'</small>':'')+'</span></div>';
+  });
+  box.innerHTML=html;
+}catch(e){}})();
+
+/* ---- confetti reward when prizes appear ---- */
+(function(){try{
+  var sec=document.getElementById('prizes');if(!sec)return;
+  if(!('IntersectionObserver' in window)||!document.createElement('div').animate)return;
+  var fired=false,colors=['#8746FF','#82DD00','#bda6ff','#c9f57a'];
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&!fired){fired=true;burst();io.unobserve(sec);}
+    });
+  },{threshold:.4});
+  io.observe(sec);
+  function burst(){
+    for(var i=0;i<46;i++){(function(i){
+      var c=document.createElement('div');c.className='confetti';
+      c.style.background=colors[i%colors.length];
+      c.style.left=(8+Math.random()*84)+'%';
+      var dx=(Math.random()*2-1)*60, dur=1100+Math.random()*900, delay=Math.random()*250, rot=Math.random()*720-360;
+      sec.appendChild(c);
+      c.animate([
+        {transform:'translate(0,0) rotate(0)',opacity:1},
+        {transform:'translate('+dx+'px,'+(sec.offsetHeight-20)+'px) rotate('+rot+'deg)',opacity:0}
+      ],{duration:dur,delay:delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      setTimeout(function(){c.remove();},dur+delay+60);
+    })(i);}
+  }
+}catch(e){}})();
+</script>
+</body>
+</html>
